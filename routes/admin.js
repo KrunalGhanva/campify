@@ -3,6 +3,7 @@ const router = express.Router();
 const User = require('../models/user');
 const Campground = require('../models/campground');
 const Review = require('../models/review');
+const Booking = require('../models/booking');
 const { isLoggedIn, isAdmin } = require('../middleware');
 const catchAsync = require('../utills/catchAsync');
 const ExpressError = require('../utills/ExpressError');
@@ -184,6 +185,7 @@ router.delete('/users/:id', ...guard, catchAsync(async (req, res) => {
         await Review.findByIdAndDelete(rv._id);
     }
 
+    await Booking.deleteMany({ guest: id });
     await User.findByIdAndDelete(id);
     res.json({ message: 'User and associated data deleted.' });
 }));

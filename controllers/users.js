@@ -7,6 +7,7 @@ const publicUser = (user) => ({
     email: user.email,
     mobile: user.mobile,
     avatar: user.avatar,
+    wishlist: user.wishlist,
     role: user.role
 });
 

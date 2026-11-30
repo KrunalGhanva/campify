@@ -176,6 +176,8 @@ app.use('/api', userRoutes);
 const adminRoutes = require('./routes/admin');
 adminRoutes.setSessionStore(store);  // inject store to avoid circular require
 app.use('/api/admin', adminRoutes.router);
+app.use('/api', require('./routes/bookings'));
+app.use('/api/wishlist', require('./routes/wishlist'));
 app.use('/api/campgrounds', campgroundRoutes);
 app.use('/api/campgrounds/:id/reviews', reviewRoutes);
 

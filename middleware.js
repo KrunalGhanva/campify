@@ -1,4 +1,4 @@
-const { campgroundSchema, reviewSchema, updateReviewSchema, userSchema, updateProfileSchema, updatePasswordSchema } = require('./schemas.js');
+const { campgroundSchema, reviewSchema, updateReviewSchema, userSchema, updateProfileSchema, updatePasswordSchema, bookingSchema } = require('./schemas.js');
 const ExpressError = require('./utills/ExpressError');
 const Campground = require('./models/campground');
 const Review = require('./models/review');
@@ -39,12 +39,14 @@ module.exports.checkNotSuspended = (user, res) => {
 }
 
 module.exports.validateCampground = (req, res, next) => {
-    const { error } = campgroundSchema.validate(req.body);
+    const { error, value } = campgroundSchema.validate(req.body);
     // console.log(req.body);
     if (error) {
         const msg = error.details.map(el => el.message).join(',')
         throw new ExpressError(msg, 400)
     } else {
+        // Use the cleaned amenity list (the empty form marker removed).
+        if (value.campground.amenities) req.body.campground.amenities = value.campground.amenities;
         next();
     }
 }
@@ -119,5 +121,15 @@ module.exports.validatePasswordUpdate = (req, res, next) => {
         const message = error.details.map((detail) => detail.message).join(', ');
         return next(new ExpressError(message, 400));
     }
+    next();
+}
+
+module.exports.validateBooking = (req, res, next) => {
+    const { error, value } = bookingSchema.validate(req.body);
+    if (error) {
+        const msg = error.details.map(el => el.message).join(',');
+        return next(new ExpressError(msg, 400));
+    }
+    req.body = value;
     next();
 }

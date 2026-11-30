@@ -19,7 +19,8 @@ const findGeometry = async (location) => {
 };
 
 module.exports.index = async (req, res) => {
-    const campgrounds = await Campground.find({});
+    // Ratings are included so cards and profiles can show averages.
+    const campgrounds = await Campground.find({}).populate('reviews', 'rating');
     res.json({ campgrounds });
 }
 
@@ -39,7 +40,7 @@ module.exports.showCampground = async (req, res) => {
             path: 'author',
             select: 'username avatar'
         }
-    }).populate('author');
+    }).populate('author', 'username avatar'); // never expose the owner's contact details
     if (!campground) {
         return res.status(404).json({ error: 'Cannot find that campground!' });
     }

@@ -3,6 +3,7 @@
 
 const BaseJoi = require('joi');
 const sanitizeHtml = require('sanitize-html');
+const AMENITIES = require('./utills/amenities');
 
 const extension = (joi) => ({
     type: 'string',
@@ -32,7 +33,9 @@ module.exports.campgroundSchema = Joi.object({
         price: Joi.number().required().min(0),
         // image: Joi.string().required(),
         location: Joi.string().trim().min(1).max(200).required().escapeHTML(),
-        description: Joi.string().trim().min(1).max(2000).required().escapeHTML()
+        description: Joi.string().trim().min(1).max(2000).required().escapeHTML(),
+        // Forms send an empty entry so "no amenities ticked" differs from "not sent".
+        amenities: Joi.array().items(Joi.string().valid('').strip(), Joi.string().valid(...AMENITIES)).single()
     }).required(),
     deleteImages: Joi.array()
 });
@@ -69,4 +72,13 @@ module.exports.updateProfileSchema = Joi.object({
 module.exports.updatePasswordSchema = Joi.object({
     currentPassword: Joi.string().required(),
     newPassword: Joi.string().min(6).max(128).required()
+});
+
+module.exports.bookingSchema = Joi.object({
+    booking: Joi.object({
+        checkIn: Joi.string().required(),
+        checkOut: Joi.string().required(),
+        guests: Joi.number().integer().min(1).max(20).required(),
+        note: Joi.string().trim().max(500).allow('').escapeHTML()
+    }).required()
 });

@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 const Review = require('./review');
+const Booking = require('./booking');
+const AMENITIES = require('../utills/amenities');
 
 // https://res.cloudinary.com/drvz6utna/image/upload/w_300/v1694708519/YelpCamp/tent3_bpcgws.jpg
 
@@ -32,6 +34,7 @@ const CampgroundSchema = new Schema({
     price: Number,
     description: String,
     location: String,
+    amenities: [{ type: String, enum: AMENITIES }],
     author: {
         type: Schema.Types.ObjectId,
         ref: 'User'
@@ -57,6 +60,7 @@ CampgroundSchema.virtual('properties.popUpMarkup').get(function () {
 CampgroundSchema.post('findOneAndDelete', async function (doc) {
     // This block of code is executed only if a document was found and deleted.
     if (doc) {
+        await Booking.deleteMany({ campground: doc._id });
         // This line waits for the asynchronous deletion of reviews associated with the deleted campground.
         await Review.deleteMany({
             // This query targets reviews whose '_id' is in the 'reviews' array of the deleted campground.

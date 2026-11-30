@@ -22,6 +22,7 @@ const UserSchema = new Schema({
         type: Boolean,
         default: false
     },
+    wishlist: [{ type: Schema.Types.ObjectId, ref: 'Campground' }],
     avatar: {
         url: String,
         filename: String
