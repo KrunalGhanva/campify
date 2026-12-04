@@ -33,6 +33,7 @@ module.exports.campgroundSchema = Joi.object({
         price: Joi.number().required().min(0),
         // image: Joi.string().required(),
         location: Joi.string().trim().min(1).max(200).required().escapeHTML(),
+        district: Joi.string().trim().min(1).max(100).required().escapeHTML(),
         description: Joi.string().trim().min(1).max(2000).required().escapeHTML(),
         // Forms send an empty entry so "no amenities ticked" differs from "not sent".
         amenities: Joi.array().items(Joi.string().valid('').strip(), Joi.string().valid(...AMENITIES)).single()

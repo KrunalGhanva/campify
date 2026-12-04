@@ -56,7 +56,7 @@ async function loggedIn(username) {
 }
 
 const makeCamp = (author, title) => Campground.create({
-    title, location: 'Pune, India', price: 20, description: 'A quiet spot.',
+    title, location: 'Pune, India', district: 'Pune', price: 20, description: 'A quiet spot.',
     geometry: { type: 'Point', coordinates: [73.85, 18.52] }, author, images: [],
 });
 
@@ -116,7 +116,7 @@ describe('ratings and public data', () => {
 
 describe('amenities', () => {
     const edit = (amenities) => ({
-        campground: { title: 'Lake Camp', location: 'Pune, India', price: 20, description: 'A quiet spot.', ...(amenities === undefined ? {} : { amenities }) },
+        campground: { title: 'Lake Camp', location: 'Pune, India', district: 'Pune', price: 20, description: 'A quiet spot.', ...(amenities === undefined ? {} : { amenities }) },
     });
 
     test('owner can save amenities', async () => {

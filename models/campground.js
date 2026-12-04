@@ -34,6 +34,7 @@ const CampgroundSchema = new Schema({
     price: Number,
     description: String,
     location: String,
+    district: String,
     amenities: [{ type: String, enum: AMENITIES }],
     author: {
         type: Schema.Types.ObjectId,

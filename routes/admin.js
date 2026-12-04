@@ -201,12 +201,12 @@ router.get('/campgrounds', ...guard, catchAsync(async (req, res) => {
     const filter = {};
     if (req.query.search) {
         const re = new RegExp(req.query.search.trim(), 'i');
-        filter.$or = [{ title: re }, { location: re }];
+        filter.$or = [{ title: re }, { location: re }, { district: re }];
     }
 
     const [campgrounds, total] = await Promise.all([
         Campground.find(filter)
-            .select('title location price images author createdAt')
+            .select('title location district price images author createdAt')
             .populate('author', 'username')
             .sort({ _id: -1 })
             .skip(skip)

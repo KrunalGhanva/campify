@@ -4,7 +4,7 @@ const ExpressError = require('../utills/ExpressError');
 const { DAY, parseDay, formatDay, today } = require('../utills/dates');
 
 const MAX_NIGHTS = 30;
-const CAMP_FIELDS = 'title location price images author';
+const CAMP_FIELDS = 'title location district price images author';
 
 module.exports.createBooking = async (req, res) => {
     const campground = await Campground.findById(req.params.id);
